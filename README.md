@@ -1,5 +1,5 @@
 
-We used [Astrophysical Multimessenger Modeling (AM3)](https://am3.readthedocs.io/en/latest/index.html) to simulate the X-ray flux, gamma-ray flux and neutrino flux of Active Galaxies (NGC 1068, TXS 0506+056, NGC 4151, CGCG 420-015, the Circinus Galaxy, and NGC 7469). And we showed that the extragalactic diffuse neutrino flux can be explained with ~650 to 800 neutrino-emitting Active Galaxies. Please see []() for our paper.
+We used [Astrophysical Multimessenger Modeling (AM3)](https://am3.readthedocs.io/en/latest/index.html) to simulate the X-ray flux, gamma-ray flux and neutrino flux of Active Galaxies (NGC 1068, TXS 0506+056, NGC 4151, CGCG 420-015, the Circinus Galaxy, and NGC 7469). And we showed that the extragalactic diffuse neutrino flux can be explained with ~650 to 800 neutrino-emitting Active Galaxies. Please see [[2607.27658] _On the Blueprint of Active Galaxies Producing Neutrinos_](https://arxiv.org/abs/2607.27658) for our paper.
 
 ## Installation
 
