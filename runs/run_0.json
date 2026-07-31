@@ -1,0 +1,20 @@
+{
+    "path": "",
+    "number_of_simulations_per_chunk": 8,
+    "number_of_chunks": 16,
+    "seed": 42,
+    "parameter_configs": [
+        {"name": "mag_field", "distribution": "logarithmic", "low": 1e-1, "high": 1e5},
+        {"name": "radius", "distribution": "logarithmic", "low": 1e13, "high": 1e15},
+        {"name": "pp_target_proton_density", "distribution": null, "low": 0.0, "high": 0.0},
+        {"name": "proton_injection_luminosity", "distribution": "logarithmic", "low": 1e40, "high": 1e49},
+        {"name": "proton_min_energy", "distribution": "logarithmic", "low": 1e12, "high": 1e15},
+        {"name": "proton_max_energy_min_energy_ratio", "distribution": "logarithmic", "low": 1e0, "high": 1e3},
+        {"name": "proton_spectral_index", "distribution": "linear", "low": 1.5, "high": 5.0},
+        {"name": "electron_injection_luminosity", "distribution": "logarithmic", "low": 1e40, "high": 1e47},
+        {"name": "electron_temperature", "distribution": "logarithmic", "low": 1e4, "high": 1e6},
+        {"name": "photon_injection_luminosity", "distribution": "logarithmic", "low": 1e40, "high": 1e47},
+        {"name": "photon_temperature", "distribution": "logarithmic", "low": 1e0, "high": 1e2}
+    ],
+    "proton_cutoff": "both_sides_exponential_cutoff"
+}
