@@ -18,6 +18,11 @@ Please check the citations in the paper to download the data. We kept the header
 ## Citation
 
 If you find this repository useful, please consider citing our work:
-```
-
+```BibTeX
+@article{li2026blueprint,
+  title={On the Blueprint of Active Galaxies Producing Neutrinos},
+  author={Li, Chen and Halzen, Francis},
+  journal={arXiv preprint arXiv:2607.27658},
+  year={2026}
+}
 ```
