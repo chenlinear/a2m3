@@ -1,6 +1,6 @@
 #!/bin/bash
 
-CONFIG_PATH="${1:?Error: Please provide a config path. Usage: bash step_02_generate_dataset_density.sh './runs/run_name.json'}"
+CONFIG_PATH="${1:?Error: Please provide a config path. Usage: bash ~/a2m3/steps/step_02_generate_dataset_density.sh '~/a2m3/runs/run_name.json'}"
 
 NUMBER_OF_INSTANCES=4
 
@@ -41,7 +41,7 @@ run_worker() {
     while true; do
         # taskset limits the CPU cores this instance can use
         taskset -c "$start_core-$end_core" \
-        python step_02_generate_dataset_density.py "$DATASET_LABEL_DIR" "$DATASET_DENSITY_DIR" "$NUMBER_OF_SIMULATIONS_PER_CHUNK" "$PROTON_CUTOFF" "$start_chunk_id" "$end_chunk_id"
+        python ~/a2m3/steps/step_02_generate_dataset_density.py "$DATASET_LABEL_DIR" "$DATASET_DENSITY_DIR" "$NUMBER_OF_SIMULATIONS_PER_CHUNK" "$PROTON_CUTOFF" "$start_chunk_id" "$end_chunk_id"
 
         if [ $? -eq 0 ]; then
             log "Worker finished successfully for chunk range [$start_chunk_id, $end_chunk_id]."

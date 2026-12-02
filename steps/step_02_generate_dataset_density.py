@@ -6,8 +6,10 @@ import sys
 import numpy as np
 import pandas as pd
 
+# a2m3, the folder above steps/, goes first on sys.path so that src can be imported
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from src.simulate.get_simulate_am3 import get_am3, simulate_am3_powerlaw_proton_maxwell_juttner_electron_planck_photon
-from src.redshift_ebl import comoving_frame_density2comoving_frame_luminostiy_integrand
 
 def get_done_simulation_ids(log_path):
     if not os.path.exists(log_path):

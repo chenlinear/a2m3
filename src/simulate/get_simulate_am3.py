@@ -9,12 +9,13 @@ from .injection_rate import powerlaw, maxwell_juttner_electron, planck_photon, Q
 def sphere_volume(radius):
     return 4.0 / 3.0 * np.pi * radius**3
 
-def get_am3():
+def get_am3(had_optimizer=True):
     am3 = AM3()
 
     # https://gitlab.desy.de/am3/am3/-/blob/master/libpython/python_interface.cc
     am3.set_lep_optimizer_on()
-    am3.set_had_optimizer_on()
+    if had_optimizer:
+        am3.set_had_optimizer_on()
     am3.update_energy_grid(1e-6, 1e3, 1e18)
     am3.set_profile_timing(0)# profile timing of each process, default 1
     # am3.set_process_expansion(0); am3.set_process_adiabatic_cooling(0)# the size of the corona is steady
@@ -31,11 +32,12 @@ def simulate_am3(
     pp_target_proton_density,# 1/cm^3
     proton_injection_rate,# am3.set_injection_rate_protons $E dN/(dE dt dV)$. 1/(cm^3 s).
     electron_injection_rate,# am3.set_injection_rate_electrons $E dN/(dE dt dV)$. 1/(cm^3 s).
-    photon_injection_rate# am3.set_injection_rate_photons $E dN/(dE dt dV)$. 1/(cm^3 s).
+    photon_injection_rate,# am3.set_injection_rate_photons $E dN/(dE dt dV)$. 1/(cm^3 s).
+    solver_time_step_interval=1e-1,# t_esc
+    evolve=True
 ):
     am3.set_mag_field(mag_field)
     am3.set_escape_timescale(escape_timescale)
-    solver_time_step_interval = 1e-1
     am3.set_solver_time_step(solver_time_step_interval * am3.get_escape_timescale())
     am3.set_pp_target_proton_density(pp_target_proton_density)
 
@@ -44,10 +46,12 @@ def simulate_am3(
     am3.set_injection_rate_electrons(electron_injection_rate)
     am3.set_injection_rate_photons(photon_injection_rate)
 
-    time = 0.0
-    while time < am3.get_escape_timescale():
-        am3.evolve_step()
-        time += am3.get_solver_time_step()
+    if evolve:
+        time = 0.0
+        # the while loop runs the simulation (1 + solver_time_step_interval) * escape_timescale
+        while time < am3.get_escape_timescale():
+            am3.evolve_step()
+            time += am3.get_solver_time_step()
 
     return am3
 
@@ -115,7 +119,8 @@ def simulate_am3_powerlaw_proton_maxwell_juttner_electron_planck_photon(
     electron_injection_luminosity,# erg/s
     electron_temperature,# eV
     photon_injection_luminosity,# erg/s
-    photon_temperature# eV
+    photon_temperature,# eV
+    **simulate_am3_kwargs
 ):
     escape_timescale = radius / const.c.cgs.value
     volume = sphere_volume(radius)
@@ -149,7 +154,8 @@ def simulate_am3_powerlaw_proton_maxwell_juttner_electron_planck_photon(
         pp_target_proton_density=pp_target_proton_density,
         proton_injection_rate=proton_injection_rate,
         electron_injection_rate=electron_injection_rate,
-        photon_injection_rate=photon_injection_rate
+        photon_injection_rate=photon_injection_rate,
+        **simulate_am3_kwargs
     )
 
     return am3

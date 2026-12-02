@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 from scipy.stats.qmc import LatinHypercube
 
 from .utils.read_json import read_json
+from .utils.paths import RUNS_DIR
 
 def map_to_range(unit_sample, distribution, low, high):
     if distribution == "linear":
@@ -23,7 +24,7 @@ def hypercube_parameter_sets(number_of_samples, seed, configs):
 
     # optimization="random-cd": minimize centered discrepancy -> more evenly distributed, but with large number_of_samples it costs too much memory
     sampler = LatinHypercube(d=number_of_dims, seed=seed)
-    # have to sample all number_of_samples at once to make sure all samples is in one LatinHypercube, and can't sample by chunk, despite high memory usage
+    # have to sample all number_of_samples at once to make sure all samples are in one LatinHypercube, and can't sample by chunk, despite high memory usage
     # have to save as np.float64 despite high memory usage, because the range for our parameters is across several magnitude
     sample = sampler.random(n=number_of_samples)
 
@@ -51,7 +52,7 @@ def hypercube_parameter_sets(number_of_samples, seed, configs):
     return df[column_order]
 
 def test_hypercube_parameter_sets():
-    _, _, number_of_simulations_per_chunk, number_of_chunks, seed, parameter_configs, _ = read_json("./runs/run_0.json")
+    _, _, number_of_simulations_per_chunk, number_of_chunks, seed, parameter_configs, _ = read_json(f"{RUNS_DIR}/run_0.json")
     parameter_sets = hypercube_parameter_sets(
         number_of_samples=number_of_simulations_per_chunk * number_of_chunks,
         seed=seed,

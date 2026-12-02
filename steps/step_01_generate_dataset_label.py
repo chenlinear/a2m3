@@ -1,4 +1,4 @@
-# python step_01_generate_dataset_label.py "./runs/run_name.json"
+# python ~/a2m3/steps/step_01_generate_dataset_label.py "~/a2m3/runs/run_name.json"
 
 import os
 import sys
@@ -8,6 +8,9 @@ from threading import Semaphore
 
 import numpy as np
 import pandas as pd
+
+# a2m3, the folder above steps/, goes first on sys.path so that src can be imported
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.utils.read_json import read_json
 from src.hypercube_parameter_sets import hypercube_parameter_sets

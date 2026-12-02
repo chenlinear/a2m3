@@ -15,7 +15,7 @@ from .pyAGNSED.src.qsosed import qsosed
 from .qsosed.sed import SED
 from .qsosed.am3sed import AM3SED
 
-ELECTRON_MASS_EV = (const.m_e * const.c**2).to(u.eV).value
+from .constants import ELECTRON_MASS_EV
 
 def normalize(injection_rate_integrand, gamma_grid, volume, injection_luminosity):
     r"""

@@ -5,7 +5,7 @@ def read_json(json_path):
     if not os.path.exists(json_path):
         raise FileNotFoundError(f"Config file not found at: {json_path}")
 
-    with open(json_path, 'r') as f:
+    with open(json_path, "r") as f:
         json_data = json.load(f)
 
     run_name = os.path.splitext(os.path.basename(json_path))[0]

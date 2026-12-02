@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below and the archived version of this repository (doi:10.5281/zenodo.24736202)."
+type: software
+title: 'a2m3: Code for "On the Blueprint of Active Galaxies Producing Neutrinos"'
+authors:
+  - family-names: Li
+    given-names: Chen
+    orcid: "https://orcid.org/0009-0000-4848-5113"
+version: v1.0.0
+doi: 10.5281/zenodo.24736202
+repository-code: "https://github.com/chenlinear/a2m3"
+license: MIT
+abstract: >-
+  Code and run configurations of the paper "On the Blueprint of Active
+  Galaxies Producing Neutrinos", with the headers of the observational
+  data files. We used Astrophysical Multimessenger Modeling (AM3) to
+  simulate the X-ray, gamma-ray and neutrino fluxes of NGC 1068,
+  TXS 0506+056, NGC 4151, CGCG 420-015, the Circinus Galaxy and NGC 7469,
+  and fitted the extragalactic diffuse neutrino flux.
+keywords:
+  - active galactic nuclei
+  - neutrino astronomy
+  - multimessenger astronomy
+  - IceCube
+  - AM3
+preferred-citation:
+  type: article
+  title: "On the Blueprint of Active Galaxies Producing Neutrinos"
+  authors:
+    - family-names: Li
+      given-names: Chen
+      orcid: "https://orcid.org/0009-0000-4848-5113"
+    - family-names: Halzen
+      given-names: Francis
+  journal: "arXiv preprint arXiv:2607.27658"
+  year: 2026
+  doi: 10.48550/arXiv.2607.27658
+  url: "https://arxiv.org/abs/2607.27658"
